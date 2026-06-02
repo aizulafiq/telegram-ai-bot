@@ -1,12 +1,7 @@
 def route(text: str):
-    text = text.lower()
+    text = text.lower().strip()
 
-    # TOOL ROUTES (no GPT needed)
-    if text.startswith("check server"):
+    if "check server" in text:
         return "inventory"
 
-    if text.startswith("ping"):
-        return "ping"
-
-    # fallback to GPT
     return "gpt"
