@@ -1,0 +1,12 @@
+[
+  {
+    "name": "DESKTOP-IK0FFLL",
+    "ip": "192.168.50.14",
+    "role": "House PC"
+  },
+  {
+    "name": "Aqara Hub",
+    "ip": "192.168.50.200",
+    "role": "Home Hub"
+  }
+]
