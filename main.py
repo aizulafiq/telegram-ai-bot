@@ -18,6 +18,7 @@ client = OpenAI(
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
+    print(f"Received message: {user_text}")  # Debugging statement
     route_type = route(user_text)
 
     # CASE 1: INVENTORY TOOL
@@ -27,6 +28,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         server = get_server(server_name)
 
         if server:
+            print(f"Server found: {server_name}")  # Debugging statement
             reply = f"""
 Server: {server['name']}
 IP: {server['ip']}
@@ -34,7 +36,7 @@ Role: {server['role']}
 """
             context.bot.send_message(chat_id=update.effective_chat.id, text=reply)
         else:
-            reply = "Server not found."
+            print(f"Server not found: {server_name}")  # Debugging statement
             context.bot.send_message(chat_id=update.effective_chat.id, text=reply)
         return
 
