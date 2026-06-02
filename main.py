@@ -18,14 +18,12 @@ client = OpenAI(
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
-
     route_type = route(user_text)
 
     # CASE 1: INVENTORY TOOL
     if route_type == "inventory":
         parts = user_text.split()
         server_name = parts[-1]
-
         server = get_server(server_name)
 
         if server:
@@ -34,14 +32,15 @@ Server: {server['name']}
 IP: {server['ip']}
 Role: {server['role']}
 """
+            context.bot.send_message(chat_id=update.effective_chat.id, text=reply)
         else:
             reply = "Server not found."
-
-        await update.message.reply_text(reply)
+            context.bot.send_message(chat_id=update.effective_chat.id, text=reply)
         return
 
-    # CASE 2: GPT fallback (your original logic stays SAME)
-    response = client.chat.completions.create(
+    # CASE 2: GPT fallback
+    try:
+        response = client.chat.completions.create(
         model="openai/gpt-4o-mini",
         messages=[
             {"role": "system", "content": "You are a helpful IT assistant."},
@@ -49,11 +48,14 @@ Role: {server['role']}
         ],
     )
 
-    reply = response.choices[0].message.content
-    await update.message.reply_text(reply)
+        reply = response.choices[0].message.content
+    except Exception as e:
+        error_message = "An error occurred while processing your request."
+        context.bot.send_message(chat_id=update.effective_chat.id, text=error_message)
+        print(f"Error: {e}")
+        return
 
 app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
-
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
 
 print("Bot is running...")
