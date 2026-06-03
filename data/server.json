@@ -5,7 +5,7 @@
     "role": "House PC"
   },
   {
-    "name": "Aqara Hub",
+    "name": "Aqara",
     "ip": "192.168.50.200",
     "role": "Home Hub"
   }

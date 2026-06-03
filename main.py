@@ -18,7 +18,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
 
     response = client.chat.completions.create(
-        model="openai/gpt-4o-mini",
+        model="qwen/qwen3.7-max",
         messages=[
             {
                 "role": "system",
