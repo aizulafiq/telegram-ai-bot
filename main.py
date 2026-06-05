@@ -18,7 +18,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
 
     response = client.chat.completions.create(
-        model="qwen/qwen3.7-max",
+        model="poolside/laguna-m.1:free",
         messages=[
             {
                 "role": "system",
